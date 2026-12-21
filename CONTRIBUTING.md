@@ -39,16 +39,19 @@ maintainer adds the `aspect:` and `sector:` labels and the label
 
 ### 2. Draft
 
-Once a steward is assigned, copy `proposals/0000-template.md` to
+Copy `proposals/0000-template.md` to
 `proposals/CR-DIDAS-NNNN-short-title.md` with the next free number and fill it
 in. Add a row to `proposals/README.md` and a file in `changelog/`. Open a pull
 request that references the issue.
 
-When the steward confirms that the change request follows the template and that
-its statements about swiyu are checked and referenced, a maintainer merges it
-with the status *Draft*. Merging publishes the change request; it does not
-mean that DIDAS endorses it. Every later step is a pull request that changes
-the status, the *Governance* table, the index and the changelog.
+When the automatic check has passed, the workflow *Auto-publish* merges the
+pull request with the status *Draft*. It does so only if the pull request is
+not a draft pull request, targets `main` and does nothing but add change
+requests with the status *Draft* together with their rows in the indexes and
+their changelog files. Every other pull request is merged by a maintainer.
+Merging publishes the change request; it does not mean that DIDAS endorses it.
+The steward checks the content before the consultation starts. Every later
+step is a pull request that changes the status, the *Governance* table, the index and the changelog.
 
 ### 3. Consultation
 

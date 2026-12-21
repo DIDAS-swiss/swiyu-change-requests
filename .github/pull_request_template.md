@@ -10,7 +10,7 @@ Type of pull request: new change request / status change / other
 
 ## New change request
 
-Merged with the status *Draft* once the steward has confirmed it. Merging publishes it; it is not an endorsement.
+Merged automatically with the status *Draft* once the check has passed, if the pull request only adds change requests with their index rows and changelog files. Merging publishes it; it is not an endorsement.
 
 - [ ] File named `proposals/CR-DIDAS-NNNN-short-title.md` with the next free number
 - [ ] Front matter filled in, including aspects and sectors
@@ -21,7 +21,6 @@ Merged with the status *Draft* once the steward has confirmed it. Merging publis
 - [ ] Facts, assessments and open questions kept apart
 - [ ] Row added to `proposals/README.md` and a file to `changelog/`
 - [ ] Relevant interests disclosed
-- [ ] Steward confirms the change request is ready for publication
 
 ## Status change
 
