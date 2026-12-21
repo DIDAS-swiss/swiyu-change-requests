@@ -3,6 +3,7 @@
 One file per change, named `YYYY-MM-DD-short-title.md`, added in the same pull
 request as the change. Newest first:
 
+- [2026-12-21: CR-DIDAS-0003](2026-12-21-cr-didas-0003.md)
 - [2026-12-21: CR-DIDAS-0002](2026-12-21-cr-didas-0002.md)
 - [2026-11-23: CR-DIDAS-0001 as a governance question](2026-11-23-cr-didas-0001-governance.md)
 - [2026-11-23: CR-DIDAS-0001 title](2026-11-23-cr-didas-0001-title.md)
