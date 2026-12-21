@@ -8,3 +8,4 @@ All change requests, newest last. Statuses are explained in
 | --- | --- | --- | --- | --- | --- | --- |
 | [CR-DIDAS-0001](CR-DIDAS-0001-sectoral-issuer-authorization.md) | Non-governmental sector bodies cannot technically ensure which issuers may issue their credential types | governance | cross-sector | TBD | Draft | none |
 | [CR-DIDAS-0002](CR-DIDAS-0002-nctls-issuer.md) | Trust Protocol 2.0: issuer of the Non-Compliance Trust List Statement is stated inconsistently | defects, documentation | cross-sector | DIDAS | Draft | none |
+| [CR-DIDAS-0003](CR-DIDAS-0003-nca-object-description.md) | Trust Protocol 2.0: description of the Non-Compliant Actor Object copied from the Protected Issuance Authorization Object | defects, documentation | cross-sector | DIDAS | Draft | none |
