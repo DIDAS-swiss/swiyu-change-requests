@@ -7,3 +7,4 @@ All change requests, newest last. Statuses are explained in
 | CR | Title | Aspects | Sectors | Steward | Status | Upstream |
 | --- | --- | --- | --- | --- | --- | --- |
 | [CR-DIDAS-0001](CR-DIDAS-0001-sectoral-issuer-authorization.md) | Non-governmental sector bodies cannot technically ensure which issuers may issue their credential types | governance | cross-sector | TBD | Draft | none |
+| [CR-DIDAS-0002](CR-DIDAS-0002-nctls-issuer.md) | Trust Protocol 2.0: issuer of the Non-Compliance Trust List Statement is stated inconsistently | defects, documentation | cross-sector | DIDAS | Draft | none |

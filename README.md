@@ -28,6 +28,7 @@ organisational hurdles, governance, defects, infrastructure or law.
 | CR | Title | Aspects | Sectors | Status |
 | --- | --- | --- | --- | --- |
 | [CR-DIDAS-0001](proposals/CR-DIDAS-0001-sectoral-issuer-authorization.md) | Non-governmental sector bodies cannot technically ensure which issuers may issue their credential types | governance | cross-sector | Draft |
+| [CR-DIDAS-0002](proposals/CR-DIDAS-0002-nctls-issuer.md) | Trust Protocol 2.0: issuer of the Non-Compliance Trust List Statement is stated inconsistently | defects, documentation | cross-sector | Draft |
 
 The [index](proposals/README.md) also lists stewards and upstream links.
 
