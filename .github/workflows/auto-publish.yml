@@ -1,0 +1,86 @@
+# Publishes new change requests automatically. When the workflow Check has
+# passed on a pull request, this workflow merges the pull request if it only
+# adds change requests with the status Draft. Status changes and every other
+# pull request stay manual. Runs from main, so a pull request cannot change
+# these rules for itself.
+name: Auto-publish
+
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            // Empty for pull requests from forks: those are never merged here.
+            for (const ref of run.pull_requests) {
+              const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number: ref.number });
+              const skip = reason => core.info(`#${pr.number} not published: ${reason}`);
+              if (pr.state !== 'open') { skip('not open'); continue; }
+              if (pr.draft) { skip('draft pull request'); continue; }
+              if (pr.base.ref !== 'main') { skip(`base is ${pr.base.ref}`); continue; }
+              if (pr.head.repo.full_name !== `${context.repo.owner}/${context.repo.repo}`) { skip('from a fork'); continue; }
+              if (pr.head.sha !== run.head_sha) { skip('changed after the check'); continue; }
+
+              const files = await github.paginate(github.rest.pulls.listFiles, { ...context.repo, pull_number: pr.number });
+              const indexes = ['README.md', 'proposals/README.md', 'changelog/README.md'];
+              const added = [];
+              let ok = true;
+              for (const f of files) {
+                if (f.status === 'added' && /^proposals\/CR-DIDAS-\d{4}-[a-z0-9-]+\.md$/.test(f.filename)) added.push(f.filename);
+                else if (f.status === 'added' && /^changelog\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(f.filename)) {}
+                else if (f.status === 'modified' && indexes.includes(f.filename)) {}
+                else { skip(`${f.status} ${f.filename} is not part of a new change request`); ok = false; break; }
+              }
+              if (!ok) continue;
+              if (added.length === 0) { skip('adds no change request'); continue; }
+
+              for (const path of added) {
+                const { data } = await github.rest.repos.getContent({ ...context.repo, path, ref: pr.head.sha });
+                const text = Buffer.from(data.content, 'base64').toString('utf8');
+                const fm = text.match(/^---\n([\s\S]*?)\n---\n/);
+                const status = fm && fm[1].match(/^status:\s*(.+)$/m);
+                if (!status || status[1].trim() !== 'Draft') { skip(`${path} does not have the status Draft`); ok = false; break; }
+              }
+              if (!ok) continue;
+
+              try {
+                await github.rest.pulls.merge({
+                  ...context.repo,
+                  pull_number: pr.number,
+                  sha: pr.head.sha,
+                  merge_method: 'merge',
+                });
+              } catch (e) {
+                // For example a conflict in an index with another pull request.
+                core.warning(`#${pr.number} could not be merged automatically: ${e.message}`);
+                continue;
+              }
+              core.info(`#${pr.number} merged: ${added.join(', ')}`);
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: pr.number,
+                body: 'Published automatically with the status *Draft*: the check passed and the pull request only adds new change requests. Publishing is not an endorsement.',
+              });
+              // A merge made with the workflow token starts no other workflow,
+              // so the website is rebuilt explicitly.
+              try {
+                await github.request('POST /repos/{owner}/{repo}/pages/builds', { ...context.repo });
+              } catch (e) {
+                core.warning(`Pages build not requested: ${e.message}`);
+              }
+            }
