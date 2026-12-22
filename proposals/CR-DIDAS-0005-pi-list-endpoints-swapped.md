@@ -5,7 +5,7 @@ status: Draft
 aspects: [defects, documentation]
 sectors: [cross-sector]
 steward: DIDAS
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # CR-DIDAS-0005: Trust Protocol 2.0: list endpoints for piaTS and piTLS are in each other's sections
@@ -56,7 +56,8 @@ The first table rows of two retrieval sections are swapped.
   "serialized Protected Issuance Authorization Trust Statements"
   ([lines 714 to 716](https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/c7663258c51d5c506d2a7578ff6d806ae18d4af5/_specifications/trust-protocol-v2-0.md#L714-L716)).
 
-The `/{jti}` and `/latest` rows of both sections are in the correct section.
+The other rows are in the correct section: `/{jti}` and `/latest` for the
+piaTS, `/{jti}` and `/api/v2/protected-issuance-trust-list` for the piTLS.
 The verifier flow instructs to fetch the issuer's piaTS "via Retrieving
 Protected Issuance Authorization Trust Statements"
 ([line 308](https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/c7663258c51d5c506d2a7578ff6d806ae18d4af5/_specifications/trust-protocol-v2-0.md#L308)); an implementer who follows that
