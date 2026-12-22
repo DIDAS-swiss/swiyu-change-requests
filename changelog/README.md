@@ -3,6 +3,7 @@
 One file per change, named `YYYY-MM-DD-short-title.md`, added in the same pull
 request as the change. Newest first:
 
+- [2026-12-22: Steward of CR-DIDAS-0001](2026-12-22-steward.md)
 - [2026-12-22: CR-DIDAS-0002 to 0005 in consultation](2026-12-22-technology-consultation.md)
 - [2026-12-22: Integrity review](2026-12-22-integrity.md)
 - [2026-12-21: Automatic publication](2026-12-21-auto-publish.md)
