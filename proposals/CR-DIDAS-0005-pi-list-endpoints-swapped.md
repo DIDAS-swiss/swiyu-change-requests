@@ -1,7 +1,7 @@
 ---
 title: "CR-DIDAS-0005: Trust Protocol 2.0: list endpoints for piaTS and piTLS are in each other's sections"
 cr: CR-DIDAS-0005
-status: Draft
+status: In consultation
 aspects: [defects, documentation]
 sectors: [cross-sector]
 steward: DIDAS
@@ -24,9 +24,9 @@ updated: 2026-12-22
 
 | Item | Value |
 | --- | --- |
-| Steward | DIDAS, provisional (see [STEWARDS.md](../STEWARDS.md)) |
-| Working groups consulted | TBD |
-| Consultation period | TBD |
+| Steward | DIDAS, provisional (see [STEWARDS.md](../STEWARDS.md)). Scope confirmed; statements re-checked against the current specification on 2026-12-22. |
+| Working groups consulted | Technology (horizontal working group: trust infrastructure, wallets, protocols and credential formats) |
+| Consultation period | 2026-12-22 to 2027-01-12, at least 14 days; extended because of the holidays |
 | Councils | TBD |
 | Council decisions | pending |
 | Cross-sector consolidation | pending |
@@ -98,7 +98,7 @@ affected.
 
 ## Sources
 
-Checked on 2026-12-21.
+Checked on 2026-12-21, re-checked by the steward on 2026-12-22.
 
 | Document or component | Version and status as stated | Commit checked | Date checked |
 | --- | --- | --- | --- |
