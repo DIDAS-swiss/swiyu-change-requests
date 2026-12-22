@@ -156,6 +156,10 @@ for path in sorted(glob.glob("proposals/CR-DIDAS-*.md")):
             report(f"{index_name}: {number} is missing")
             continue
         row = rows[0]
+        if index_name == "proposals/README.md":
+            cells = [c.strip() for c in row.strip().strip("|").split("|")]
+            if len(cells) >= 5 and cells[4] != str(fm.get("steward", "")):
+                report(f"{index_name}: steward of {number} differs from the change request")
         for label, value in (("title", short), ("status", fm.get("status", "")),
                              ("aspects", ", ".join(fm.get("aspects", []))),
                              ("sectors", ", ".join(fm.get("sectors", [])))):

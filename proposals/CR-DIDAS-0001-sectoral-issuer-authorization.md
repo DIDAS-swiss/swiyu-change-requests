@@ -4,7 +4,7 @@ cr: CR-DIDAS-0001
 status: Draft
 aspects: [governance]
 sectors: [cross-sector]
-steward: TBD
+steward: DIDAS
 updated: 2026-12-22
 ---
 
@@ -24,7 +24,7 @@ updated: 2026-12-22
 
 | Item | Value |
 | --- | --- |
-| Steward | TBD, DIDAS provisional (see [STEWARDS.md](../STEWARDS.md)) |
+| Steward | DIDAS, provisional (see [STEWARDS.md](../STEWARDS.md)) |
 | Working groups consulted | TBD |
 | Consultation period | TBD |
 | Councils | TBD |
