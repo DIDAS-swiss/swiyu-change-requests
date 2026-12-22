@@ -1,11 +1,11 @@
 ---
 title: "CR-DIDAS-0004: Trust Protocol 2.0: open draft note in the `reason` field of the Non-Compliant Actor Object"
 cr: CR-DIDAS-0004
-status: Draft
+status: In consultation
 aspects: [defects, documentation]
 sectors: [cross-sector]
 steward: DIDAS
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # CR-DIDAS-0004: Trust Protocol 2.0: open draft note in the `reason` field of the Non-Compliant Actor Object
@@ -24,9 +24,9 @@ updated: 2026-12-21
 
 | Item | Value |
 | --- | --- |
-| Steward | DIDAS, provisional (see [STEWARDS.md](../STEWARDS.md)) |
-| Working groups consulted | TBD |
-| Consultation period | TBD |
+| Steward | DIDAS, provisional (see [STEWARDS.md](../STEWARDS.md)). Scope confirmed; statements re-checked against the current specification on 2026-12-22. |
+| Working groups consulted | Technology (horizontal working group: trust infrastructure, wallets, protocols and credential formats) |
+| Consultation period | 2026-12-22 to 2027-01-12, at least 14 days; extended because of the holidays |
 | Councils | TBD |
 | Council decisions | pending |
 | Cross-sector consolidation | pending |
@@ -93,7 +93,7 @@ reasons.
 
 ## Sources
 
-Checked on 2026-12-21.
+Checked on 2026-12-21, re-checked by the steward on 2026-12-22.
 
 | Document or component | Version and status as stated | Commit checked | Date checked |
 | --- | --- | --- | --- |
