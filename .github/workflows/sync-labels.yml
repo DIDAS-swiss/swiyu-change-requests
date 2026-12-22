@@ -49,7 +49,7 @@ jobs:
               ['sector: insurance', 'c5f6fa', 'Sector: Insurance'],
               ['sector: health', 'c5f6fa', 'Sector: Health'],
               ['sector: pharma', 'c5f6fa', 'Sector: Pharma'],
-              ['sector: public-sector', 'c5f6fa', 'Sector: Public Sector'],
+              ['sector: public-sector', 'c5f6fa', 'Sector: Public Sector (eGov)'],
               ['sector: education', 'c5f6fa', 'Sector: Education'],
               ['sector: retail', 'c5f6fa', 'Sector: Retail (eCommerce & Retail)'],
               ['sector: mobility', 'c5f6fa', 'Sector: Mobility'],
@@ -59,6 +59,10 @@ jobs:
               ['sector: energy', 'c5f6fa', 'Sector: Energy & Utilities'],
               ['sector: real-estate', 'c5f6fa', 'Sector: Real Estate'],
               ['sector: sport', 'c5f6fa', 'Sector: Sport'],
+
+              ['wg: technology', 'd3f9d8', 'Horizontal working group: Technology'],
+              ['wg: governance-standards', 'd3f9d8', 'Horizontal working group: Governance & Standards'],
+              ['wg: adoption', 'd3f9d8', 'Horizontal working group: Adoption'],
             ];
             // Labels used earlier and no longer part of the scheme.
             const obsolete = ['area: trust'];

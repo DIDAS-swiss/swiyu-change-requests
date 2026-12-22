@@ -112,7 +112,7 @@ for label in form["labels"]:
     if label not in labels:
         report(f"intake form label {label} is not in sync-labels.yml")
 for f in markdown:
-    for label in re.findall(r"`((?:status|aspect|sector): [a-z-]+|needs-steward|cross-sector|escalated|change-request)`", read(f)):
+    for label in re.findall(r"`((?:status|aspect|sector|wg): [a-z-]+|needs-steward|cross-sector|escalated|change-request)`", read(f)):
         if label not in labels:
             report(f"{f}: label {label} is not in sync-labels.yml")
 

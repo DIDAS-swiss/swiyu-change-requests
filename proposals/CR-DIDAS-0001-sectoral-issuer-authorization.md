@@ -5,7 +5,7 @@ status: Draft
 aspects: [governance]
 sectors: [cross-sector]
 steward: TBD
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 # CR-DIDAS-0001: Non-governmental sector bodies cannot technically ensure which issuers may issue their credential types
@@ -60,9 +60,9 @@ Facts, with sources listed below:
   a protected type must hold an authorisation statement and both the list of
   protected types and the authorisations are issued by the trust statement
   issuer named in the Swiss Profile Trust
-  ([Trust Protocol, L67-L73][tp-protected], [L706-L741][tp-piats]). The
+  ([Trust Protocol, L67-L73][tp-protected], [L909-L944][tp-piats]). The
   specification describes the authorisation as "proof of state authorization"
-  ([L708][tp-piats]).
+  ([L911][tp-piats]).
 - The swiyu wallet and the generic verifier accept these statements from one
   configured signer only ([wallet][wallet], [verifier][verifier-props]).
 - Statements signed by any other body therefore have no effect in the
@@ -96,11 +96,13 @@ the institutions it designates issue it.
 
 Associations, self-regulatory organisations and scheme operators cannot
 exercise their responsibility within swiyu. Issuers have no authorisation path
-through the body responsible for them. Verifiers that need to know which issuers a sector recognises
-maintain their own lists of accepted issuers; the generic verifier provides a
-per-verification list for this purpose ([verifier][verifier-dto]). Holders cannot
-see which body authorised an issuer. The federal operator carries
-decisions that belong to other bodies.
+through the body responsible for them. Verifiers that need to know which
+issuers a sector recognises maintain their own lists of trusted issuers. The
+generic verifier takes them per credential query as `trusted_authorities`; the
+earlier per-verification list `accepted_issuer_dids` is deprecated since
+version 5.2.0 ([verifier][verifier-dto]). Holders cannot see which body
+authorised an issuer. The federal operator carries decisions that belong to
+other bodies.
 
 ## Evidence
 
@@ -147,14 +149,14 @@ Questions for the consultation:
 
 ## Sources
 
-Checked on 2026-11-23.
+Checked on 2026-12-22.
 
 | Document or component | Version and status as stated | Commit checked | Date checked |
 | --- | --- | --- | --- |
-| [Trust Protocol](https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/403ddf2ba49b0bbdb537044a9898246217d4b207/_specifications/trust-protocol-v2-0.md) | 2.0, draft, last edited 2026-10-30 | `403ddf2` | 2026-11-23 |
-| [Swiss Profile Trust](https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/403ddf2ba49b0bbdb537044a9898246217d4b207/_specifications/swiss-profile-trust.md) | 1.0, draft, last edited 2026-10-26 | `403ddf2` | 2026-11-23 |
-| [swiyu Android wallet](https://github.com/swiyu-admin-ch/eidch-android-wallet/tree/c29a6f3af51f14c47cf23ab88933522ffa1fbef0) | main | `c29a6f3` | 2026-11-22 |
-| [swiyu generic verifier](https://github.com/swiyu-admin-ch/swiyu-verifier/tree/5e1fd27fa9ee037169e7449bd01bfe5ac6944725) | main | `5e1fd27` | 2026-11-22 |
+| [Trust Protocol](https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/c7663258c51d5c506d2a7578ff6d806ae18d4af5/_specifications/trust-protocol-v2-0.md) | 2.0, draft, last edited 2026-12-15 | `c766325` | 2026-12-22 |
+| [Swiss Profile Trust](https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/c7663258c51d5c506d2a7578ff6d806ae18d4af5/_specifications/swiss-profile-trust.md) | 1.0, draft, last edited 2026-10-26 | `c766325` | 2026-12-22 |
+| [swiyu Android wallet](https://github.com/swiyu-admin-ch/eidch-android-wallet/tree/62cc512be08a50977755987d5aef9bc9d1b05594) | main | `62cc512` | 2026-12-22 |
+| [swiyu generic verifier](https://github.com/swiyu-admin-ch/swiyu-verifier/tree/747d4d6f88fc8692b0eeae30ada3c1ccd128a90e) | main | `747d4d6` | 2026-12-22 |
 
 ## Community input
 
@@ -168,10 +170,10 @@ Pending.
 
 Pending.
 
-[tp-intro]: https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/403ddf2ba49b0bbdb537044a9898246217d4b207/_specifications/trust-protocol-v2-0.md#L18
-[tp-protected]: https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/403ddf2ba49b0bbdb537044a9898246217d4b207/_specifications/trust-protocol-v2-0.md#L67-L73
-[tp-piats]: https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/403ddf2ba49b0bbdb537044a9898246217d4b207/_specifications/trust-protocol-v2-0.md#L706-L741
-[spt-anchors]: https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/403ddf2ba49b0bbdb537044a9898246217d4b207/_specifications/swiss-profile-trust.md#L61-L66
-[wallet]: https://github.com/swiyu-admin-ch/eidch-android-wallet/blob/c29a6f3af51f14c47cf23ab88933522ffa1fbef0/app/src/main/java/ch/admin/foitt/wallet/platform/environmentSetup/data/MainEnvironmentSetupRepositoryImpl.kt#L68-L100
-[verifier-props]: https://github.com/swiyu-admin-ch/swiyu-verifier/blob/5e1fd27fa9ee037169e7449bd01bfe5ac6944725/verifier-service/src/main/java/ch/admin/bj/swiyu/verifier/common/config/TrustRegistryProperties.java#L24-L27
-[verifier-dto]: https://github.com/swiyu-admin-ch/swiyu-verifier/blob/5e1fd27fa9ee037169e7449bd01bfe5ac6944725/verifier-service/src/main/java/ch/admin/bj/swiyu/verifier/dto/management/CreateVerificationManagementDto.java#L21-L30
+[tp-intro]: https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/c7663258c51d5c506d2a7578ff6d806ae18d4af5/_specifications/trust-protocol-v2-0.md#L18
+[tp-protected]: https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/c7663258c51d5c506d2a7578ff6d806ae18d4af5/_specifications/trust-protocol-v2-0.md#L67-L73
+[tp-piats]: https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/c7663258c51d5c506d2a7578ff6d806ae18d4af5/_specifications/trust-protocol-v2-0.md#L909-L944
+[spt-anchors]: https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/c7663258c51d5c506d2a7578ff6d806ae18d4af5/_specifications/swiss-profile-trust.md#L61-L66
+[wallet]: https://github.com/swiyu-admin-ch/eidch-android-wallet/blob/62cc512be08a50977755987d5aef9bc9d1b05594/app/src/main/java/ch/admin/foitt/wallet/platform/environmentSetup/data/MainEnvironmentSetupRepositoryImpl.kt#L52-L84
+[verifier-props]: https://github.com/swiyu-admin-ch/swiyu-verifier/blob/747d4d6f88fc8692b0eeae30ada3c1ccd128a90e/verifier-service/src/main/java/ch/admin/bj/swiyu/verifier/common/config/TrustRegistryProperties.java#L24-L27
+[verifier-dto]: https://github.com/swiyu-admin-ch/swiyu-verifier/blob/747d4d6f88fc8692b0eeae30ada3c1ccd128a90e/verifier-service/src/main/java/ch/admin/bj/swiyu/verifier/dto/management/CreateVerificationManagementDto.java#L21-L34

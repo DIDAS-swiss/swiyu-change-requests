@@ -150,7 +150,8 @@ updated: 2026-11-22
 | `cross-sector` | Affects more than one sector |
 | `escalated` | Brought to the Steering Circle |
 | `aspect: <id>` | Aspect, see [ASPECTS.md](ASPECTS.md) |
-| `sector: <id>` | Affected sector, one per DIDAS working group |
+| `sector: <id>` | Affected sector, one per sectoral DIDAS working group |
+| `wg: <id>` | Horizontal working group consulted: `wg: technology`, `wg: governance-standards`, `wg: adoption` |
 | `status: discussion`, `status: draft`, `status: consultation`, `status: council`, `status: endorsed`, `status: early-notice`, `status: submitted`, `status: closed-upstream` | Position in the workflow |
 
 The workflow *Sync labels* (`.github/workflows/sync-labels.yml`) creates and
