@@ -1,11 +1,11 @@
 ---
 title: "CR-DIDAS-0003: Trust Protocol 2.0: description of the Non-Compliant Actor Object copied from the Protected Issuance Authorization Object"
 cr: CR-DIDAS-0003
-status: Draft
+status: In consultation
 aspects: [defects, documentation]
 sectors: [cross-sector]
 steward: DIDAS
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # CR-DIDAS-0003: Trust Protocol 2.0: description of the Non-Compliant Actor Object copied from the Protected Issuance Authorization Object
@@ -24,9 +24,9 @@ updated: 2026-12-21
 
 | Item | Value |
 | --- | --- |
-| Steward | DIDAS, provisional (see [STEWARDS.md](../STEWARDS.md)) |
-| Working groups consulted | TBD |
-| Consultation period | TBD |
+| Steward | DIDAS, provisional (see [STEWARDS.md](../STEWARDS.md)). Scope confirmed; every claim checked against the current specification and referenced in *Sources* (2026-12-22). |
+| Working groups consulted | Technology (horizontal working group: trust infrastructure, wallets, protocols and credential formats) |
+| Consultation period | From the publication of this status, at least 14 days; planned end 2027-01-12, extended because of the holidays |
 | Councils | TBD |
 | Council decisions | pending |
 | Cross-sector consolidation | pending |
@@ -86,11 +86,11 @@ claims of the object as the swiyu team finalises them.
 
 ## Sources
 
-Checked on 2026-12-21.
+Checked on 2026-12-21, re-checked by the steward on 2026-12-22.
 
 | Document or component | Version and status as stated | Commit checked | Date checked |
 | --- | --- | --- | --- |
-| [Trust Protocol](https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/c7663258c51d5c506d2a7578ff6d806ae18d4af5/_specifications/trust-protocol-v2-0.md) | 2.0, draft - content is under review and may still change, last edited 2026-12-15 | `c766325` | 2026-12-21 |
+| [Trust Protocol](https://github.com/swiyu-admin-ch/swiyu-admin-ch.github.io/blob/c7663258c51d5c506d2a7578ff6d806ae18d4af5/_specifications/trust-protocol-v2-0.md) | 2.0, draft - content is under review and may still change, last edited 2026-12-15 | `c766325` | 2026-12-22 |
 
 The discussion issue cites commit `1a8d3ed`. The commits up to `c766325`
 change only the HTML markup of the document; the passages cited here are
